@@ -29,7 +29,6 @@ export function RSVPSection() {
       attendance: String(formData.get('attendance') || ''),
       adults: String(formData.get('adults') || '1'),
       kids: String(formData.get('kids') || '0'),
-      highChair: String(formData.get('highChair') || 'no'),
       message: String(formData.get('message') || '').trim(),
       submittedAt: new Date().toISOString(),
     }
@@ -226,21 +225,6 @@ export function RSVPSection() {
                   defaultValue="0"
                 />
               </div>
-            </div>
-
-            <div>
-              <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
-                High Chair / Booster Needed?
-              </label>
-              <select
-                className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white cursor-pointer"
-                name="highChair"
-                defaultValue="no"
-              >
-                <option value="no">No</option>
-                <option value="yes-1">Yes (1 High Chair)</option>
-                <option value="yes-2">Yes (2 High Chairs)</option>
-              </select>
             </div>
 
             <div>

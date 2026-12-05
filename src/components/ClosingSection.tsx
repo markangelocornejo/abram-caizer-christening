@@ -49,13 +49,13 @@ export function ClosingSection() {
             className="h-22 w-22 overflow-hidden rounded-3xl border-2 border-[#4D88E6]/40 bg-white p-1 shadow-sm"
             whileHover={{ scale: 1.05, rotate: -2 }}
           >
-            <img src="/images/bluey.jpg" alt="Bluey" className="h-full w-full object-cover rounded-2xl" />
+            <img src="/images/bluey.webp" alt="Bluey" loading="lazy" decoding="async" className="h-full w-full object-cover rounded-2xl" />
           </motion.div>
           <motion.div
             className="h-22 w-22 overflow-hidden rounded-3xl border-2 border-[#F58A3C]/40 bg-white p-1 shadow-sm"
             whileHover={{ scale: 1.05, rotate: 2 }}
           >
-            <img src="/images/bingo.jpg" alt="Bingo" className="h-full w-full object-cover rounded-2xl" />
+            <img src="/images/bingo.webp" alt="Bingo" loading="lazy" decoding="async" className="h-full w-full object-cover rounded-2xl" />
           </motion.div>
         </div>
 

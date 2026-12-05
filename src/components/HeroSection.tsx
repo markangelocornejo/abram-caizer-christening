@@ -180,6 +180,8 @@ export function HeroSection() {
             <img
               src={invitationData.heroImage}
               alt={baby.fullName}
+              decoding="async"
+              fetchPriority="high"
               className="h-52 w-full object-cover object-center sm:h-60"
             />
           </div>

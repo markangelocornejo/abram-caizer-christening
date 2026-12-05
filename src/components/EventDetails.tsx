@@ -1,11 +1,7 @@
 import { motion } from 'framer-motion'
 import { Clock, MapPin, Navigation } from 'lucide-react'
 import { invitationData } from '../data/invitationData'
-import {
-  ChurchChapelIllustration,
-  ReceptionPartyIllustration,
-  SparkleStar,
-} from './BlueyDecorations'
+import { SparkleStar } from './BlueyDecorations'
 
 export function EventDetails() {
   const { event } = invitationData
@@ -16,14 +12,12 @@ export function EventDetails() {
       badge: 'Ceremony',
       badgeClass: 'bg-[#EEF4FD] text-[#4D88E6]',
       btnClass: 'bluey-button',
-      illustration: <ChurchChapelIllustration className="h-28 w-auto mx-auto my-1" />,
     },
     {
       ...event.reception,
       badge: 'Reception',
       badgeClass: 'bg-[#FFF7EE] text-[#F58A3C]',
       btnClass: 'bingo-button',
-      illustration: <ReceptionPartyIllustration className="h-28 w-auto mx-auto my-1" />,
     },
   ]
 
@@ -68,9 +62,15 @@ export function EventDetails() {
                   </span>
                 </div>
 
-                {/* SVG Illustration */}
-                <div className="my-3 flex justify-center rounded-2xl bg-[#F7FAFE] p-3 border border-[#E8F0FC]">
-                  {loc.illustration}
+                {/* Venue Thumbnail */}
+                <div className="my-4 overflow-hidden rounded-2xl border border-[#E8F0FC] bg-[#F7FAFE]">
+                  <img
+                    src={loc.image}
+                    alt={loc.venue}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-video w-full object-cover"
+                  />
                 </div>
 
                 <h3 className="mt-3 font-display text-[1.45rem] font-bold text-[#0F172A]">

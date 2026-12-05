@@ -49,6 +49,8 @@ export function GallerySection() {
                 <img
                   src={item.src}
                   alt={item.tag}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>

@@ -19,7 +19,7 @@ export const invitationData = {
     subtitle: 'Holy Baptism & Celebration',
     tagline: 'A joyful day of love, blessings, and lifelong memories.',
   },
-  heroImage: '/images/img_1023.jpg',
+  heroImage: '/images/img_1023.webp',
   spiritual: {
     eyebrow: 'A Sacred Milestone',
     heading: 'Blessed in Faith & Grace',
@@ -51,6 +51,7 @@ export const invitationData = {
       address: 'San Andres, Cabatuan, Isabela',
       note: 'Sacrament of Holy Baptism. Godparents and guests, please be seated by 8:30 AM.',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=St.+Andrew+Parish+Church+San+Andres+Cabatuan',
+      image: '/images/venue-church.webp',
     },
     reception: {
       title: 'Luncheon & Celebration',
@@ -60,6 +61,7 @@ export const invitationData = {
       address: 'Purok 7 Diamantina, Cabatuan, Isabela',
       note: 'Celebration reception at 11:30 AM, Lunch at 12:00 PM, followed by swimming and fun.',
       mapLink: 'https://www.google.com/maps/search/?api=1&query=E-Anela%27s+Resort+Diamantina+Cabatuan',
+      image: '/images/venue-reception.webp',
     },
   },
   timeline: [
@@ -86,27 +88,27 @@ export const invitationData = {
   ],
   gallery: [
     {
-      src: '/images/img_1023.jpg',
+      src: '/images/img_1023.webp',
       caption: 'Peaceful moments and heavenly blessings',
       tag: 'Peaceful Blessing',
     },
     {
-      src: '/images/img_0234.jpg',
+      src: '/images/img_0234.webp',
       caption: 'Pure joy and big smiles for the celebration',
       tag: 'Sweet Smiles',
     },
     {
-      src: '/images/img_0708.jpg',
+      src: '/images/img_0708.webp',
       caption: 'Sunny outdoor walks and bright curiosity',
       tag: 'Little Explorer',
     },
     {
-      src: '/images/img_1939.jpg',
+      src: '/images/img_1939.webp',
       caption: 'First winter wonders and cozy snow adventures',
       tag: 'Winter Wonder',
     },
     {
-      src: '/images/img_2115.jpg',
+      src: '/images/img_2115.webp',
       caption: 'Playful adventures and everyday happiness',
       tag: 'Playful Heart',
     },
