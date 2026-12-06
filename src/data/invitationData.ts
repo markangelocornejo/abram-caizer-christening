@@ -169,7 +169,7 @@ export const invitationData = {
       return new Date() > new Date(this.deadlineIso)
     },
     guestLimit: 6,
-    submissionEndpoint: 'https://script.google.com/macros/s/AKfycby2AAz9SjcAxbZHm3CrGq5IrJip_sJ9t2qq0V_bsRe77XGo75sGoxUgXnlFdo_uTmGT/exec',
+    submissionEndpoint: 'https://script.google.com/macros/s/AKfycbxSgzh5usfeUHzSVmPyBVEbBdrmE5K2gSIPQG6-Nbn-3gnBEVA-BOcCU0XWo9NSlDsM/exec',
     responseNote: 'Thank you! Your RSVP has been confirmed. We look forward to celebrating with you.',
     closedTitle: 'RSVP is Now Closed',
     closedMessage: 'The deadline to RSVP has passed.',

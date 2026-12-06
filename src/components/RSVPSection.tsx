@@ -14,34 +14,44 @@ import {
 export function RSVPSection() {
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [attendance, setAttendance] = useState<'attending' | 'not-attending'>('attending')
   const [errorMessage, setErrorMessage] = useState('')
   const { rsvp, baby } = invitationData
+
+  const endpoint = import.meta.env.VITE_RSVP_ENDPOINT || rsvp.submissionEndpoint
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setErrorMessage('')
+
+    if (!endpoint) {
+      setErrorMessage('RSVP spreadsheet endpoint is not configured yet. Please add your Google Apps Script URL.')
+      return
+    }
+
     setIsSubmitting(true)
 
     const form = event.currentTarget
     const formData = new FormData(form)
+    const selectedAttendance = String(formData.get('attendance') || 'attending')
+    const isAttending = selectedAttendance === 'attending'
+
     const payload = {
       name: String(formData.get('name') || '').trim(),
-      attendance: String(formData.get('attendance') || ''),
-      adults: String(formData.get('adults') || '1'),
-      kids: String(formData.get('kids') || '0'),
+      attendance: selectedAttendance,
+      adults: isAttending ? String(formData.get('adults') || '1') : '0',
+      kids: isAttending ? String(formData.get('kids') || '0') : '0',
       message: String(formData.get('message') || '').trim(),
       submittedAt: new Date().toISOString(),
     }
 
     try {
-      if (rsvp.submissionEndpoint) {
-        await fetch(rsvp.submissionEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          mode: 'no-cors',
-        })
-      }
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        mode: 'no-cors',
+      })
 
       sound.playChime()
       try {
@@ -56,9 +66,10 @@ export function RSVPSection() {
       }
 
       form.reset()
+      setAttendance('attending')
       setSubmitted(true)
     } catch {
-      setSubmitted(true)
+      setErrorMessage('Unable to send your RSVP right now. Please check your internet connection and try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -190,42 +201,45 @@ export function RSVPSection() {
                 className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white cursor-pointer"
                 required
                 name="attendance"
-                defaultValue="attending"
+                value={attendance}
+                onChange={(e) => setAttendance(e.target.value as 'attending' | 'not-attending')}
               >
                 <option value="attending">Joyfully Attending</option>
                 <option value="not-attending">Regretfully Unable to Attend</option>
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
-                  Adults
-                </label>
-                <input
-                  className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white"
-                  type="number"
-                  min="1"
-                  max="8"
-                  name="adults"
-                  defaultValue="1"
-                  required
-                />
+            {attendance === 'attending' && (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
+                    Adults
+                  </label>
+                  <input
+                    className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white"
+                    type="number"
+                    min="1"
+                    max="8"
+                    name="adults"
+                    defaultValue="1"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
+                    Children
+                  </label>
+                  <input
+                    className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white"
+                    type="number"
+                    min="0"
+                    max="8"
+                    name="kids"
+                    defaultValue="0"
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
-                  Children
-                </label>
-                <input
-                  className="mt-1 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 font-body text-sm font-semibold text-[#0F172A] outline-none transition-all focus:border-[#2563EB] focus:bg-white"
-                  type="number"
-                  min="0"
-                  max="8"
-                  name="kids"
-                  defaultValue="0"
-                />
-              </div>
-            </div>
+            )}
 
             <div>
               <label className="block font-sub text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
